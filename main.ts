@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url";
 // Golden Boot Soccer — make.fun program/v1 entrypoint.
 // Copies the game files into $MAKEFUN_OUTPUT_DIR and writes a manifest.
 // Fully deterministic: fixed file order, no timestamps, no randomness, no network.
+//
+// The output directory itself is a pre-existing mount owned by root: never
+// chmod, remove, rename or recreate it. Only create/write/chmod files and
+// subdirectories INSIDE it. (An earlier version chmodded the output dir and
+// died with EPERM because the grader runs as uid 65534, not root.)
 
 const FILES = ["index.html", "game.js", "style.css"];
 const SHOT_DIR = "screenshots";
@@ -18,8 +23,12 @@ function sha256(buf) {
 }
 
 function main() {
-  mkdirSync(outDir, { recursive: true });
-  chmodSync(outDir, 0o755);
+  // Create the output dir only if it is missing (local fallback runs). When
+  // the grader hands us a pre-existing /output mount, leave it untouched:
+  // never mkdir/chmod/remove it, only write files and subdirs inside it.
+  if (!existsSync(outDir)) {
+    mkdirSync(outDir, { recursive: true });
+  }
 
   const entries = [];
 
