@@ -65,6 +65,42 @@ function main() {
   writeFileSync(join(outDir, "manifest.json"), manifestText);
   chmodSync(join(outDir, "manifest.json"), 0o644);
 
+  // Dossier: the file this bounty's judge compares entries by. Built from the
+  // game facts verified in game.js / index.html, plus the manifest entries.
+  // Fixed key order, deterministic, no timestamps, no randomness, no network.
+  const shotOrder = [
+    "screenshots/title.png",
+    "screenshots/gameplay.png",
+    "screenshots/goal.png",
+    "screenshots/fulltime.png",
+  ];
+  const dossier = {
+    title: "Golden Boot Soccer",
+    competition: "best-soccer-game-20261207-1600",
+    description: "6-a-side arcade soccer: Golden Boot FC (blue) take on Rival Rovers (red) in fast 90-second matches.",
+    how_to_play: "Move with arrow keys or WASD, Space to shoot, X to pass, P to pause, R to restart, M to mute. Score more goals than Rival Rovers before the 90-second clock runs out.",
+    features: [
+      "6-a-side teams (goalkeeper, 2 defenders, 1 midfielder, 2 forwards) - Golden Boot FC in blue vs Rival Rovers in red",
+      "960x540 canvas with a striped grass pitch, penalty boxes and nets",
+      "90-second matches; most goals wins",
+      "Arrow keys or WASD to move, Space to shoot, X to pass, P to pause, R to restart, M to mute",
+      "Three difficulties (easy, normal, hard) scaling AI speed, shot power and shoot chance",
+      "Goalkeeper AI that holds the line, tracks the ball and clears danger",
+      "Tackling in both directions - either team can poke the ball loose",
+      "Goal celebrations with 90-particle confetti and a floating '+1'",
+      "WebAudio sound effects (kick, pass, goal, whistle) that start only after a user gesture",
+      "Title, pause and full-time screens",
+      "No external assets - all art is drawn on canvas and all sound is synthesized",
+    ],
+    files: entries.map((e) => ({ name: e.file, bytes: e.bytes, sha256: e.sha256 })),
+    screenshots: shotOrder.filter((f) => entries.some((e) => e.file === f)),
+    run_instructions: "Open index.html in any modern browser - no build step, no server and no external assets. main.ts copies index.html, game.js and style.css plus the screenshots, manifest.json and this dossier.json into $MAKEFUN_OUTPUT_DIR.",
+  };
+
+  const dossierText = JSON.stringify(dossier, null, 2) + "\n";
+  writeFileSync(join(outDir, "dossier.json"), dossierText);
+  chmodSync(join(outDir, "dossier.json"), 0o644);
+
   console.log("Golden Boot Soccer: wrote " + entries.length + " files to " + outDir);
   for (const e of entries) {
     console.log("  " + e.file + " (" + e.bytes + " bytes, sha256 " + e.sha256.slice(0, 12) + "...)");
