@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Boot Soccer — 2D Arcade Soccer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>⚽ Golden Boot Soccer</h1>
+      <button id="mute-btn" class="chip-btn">🔊 Sound on</button>
+    </header>
+
+    <div class="hud" id="hud">
+      <div class="team home"><span class="dot blue"></span> Golden Boot FC</div>
+      <div class="scorebox"><span id="score-blue">0</span><span class="dash">–</span><span id="score-red">0</span></div>
+      <div class="team away">Rival Rovers <span class="dot red"></span></div>
+      <div class="clock" id="clock">01:30</div>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <div id="goal-banner" class="goal-banner hidden">⚽ GOAL!</div>
+
+      <div id="title-screen" class="overlay">
+        <div class="panel">
+          <div class="trophy">🏆</div>
+          <h2>Golden Boot Soccer</h2>
+          <p class="tagline">90 seconds. One ball. Beat Rival Rovers and lift the Golden Boot.</p>
+          <div class="controls-grid">
+            <div><kbd>↑ ← ↓ →</kbd> / <kbd>W A S D</kbd><span>Move</span></div>
+            <div><kbd>Space</kbd><span>Shoot at goal</span></div>
+            <div><kbd>X</kbd><span>Pass to a teammate</span></div>
+            <div><kbd>P</kbd><span>Pause</span> &nbsp; <kbd>R</kbd><span>Restart</span> &nbsp; <kbd>M</kbd><span>Mute</span></div>
+          </div>
+          <div class="difficulty">
+            <span>Difficulty:</span>
+            <button class="diff-btn" data-diff="easy">Easy</button>
+            <button class="diff-btn active" data-diff="normal">Normal</button>
+            <button class="diff-btn" data-diff="hard">Hard</button>
+          </div>
+          <button id="start-btn" class="big-btn">▶ Kick Off</button>
+          <p class="hint">You control the gold-ringed player — control switches to the Blue player nearest the ball.</p>
+        </div>
+      </div>
+
+      <div id="pause-screen" class="overlay hidden">
+        <div class="panel small">
+          <h2>Paused</h2>
+          <p>Take a breather. The crowd waits.</p>
+          <button id="resume-btn" class="big-btn">▶ Resume</button>
+          <button id="quit-btn" class="ghost-btn">Back to title</button>
+        </div>
+      </div>
+
+      <div id="fulltime-screen" class="overlay hidden">
+        <div class="panel small">
+          <h2>Full Time!</h2>
+          <p id="ft-result">—</p>
+          <p class="ft-score" id="ft-score">0 – 0</p>
+          <button id="restart-btn" class="big-btn">↻ Play Again</button>
+          <p class="hint">Press <kbd>R</kbd> for an instant rematch.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>Move with arrows or WASD · <b>Space</b> shoot · <b>X</b> pass · <b>P</b> pause</span>
+      <span class="credit">Golden Boot Soccer — a 2D arcade soccer game</span>
+    </footer>
+  </div>
+<script src="game.js"></script>
+</body>
+</html>
